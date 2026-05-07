@@ -1,0 +1,22 @@
+{
+  "report_id": "synthetic-cleanup-report-001",
+  "record_status": "Synthetic",
+  "report_type": "synthetic_example",
+  "location": {
+    "public_area_label": "Synthetic coastal public-area zone",
+    "location_precision": "synthetic_public_area_only",
+    "exact_location_excluded": true
+  },
+  "observed_materials": [
+    "plastic_fragment_category",
+    "paper_packaging_category",
+    "mixed_small_debris_category"
+  ],
+  "quantity_band": "small",
+  "hazard_flags_public": [
+    "general_handling_caution"
+  ],
+  "source_note": "Synthetic example invented for schema documentation. Not a real cleanup report and not released public data.",
+  "review_status": "Example only / not released",
+  "boundary_statement": "No real cleanup data, raw submissions, personal data, exact sensitive infrastructure locations, private operation data, donor data, student data, volunteer private data, customer data, private training corpora, secrets, tokens, or sealed YOSO-YAi LLC IP are included."
+}

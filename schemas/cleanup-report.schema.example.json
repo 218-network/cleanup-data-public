@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/218-network/cleanup-data-public/schemas/cleanup-report.schema.example.json",
+  "title": "Public-Safe Cleanup Report Example Schema",
+  "description": "Example schema for synthetic or reviewed public cleanup report records. It excludes personal data, exact sensitive locations, private operation data, secrets, and sealed IP.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "report_id",
+    "record_status",
+    "report_type",
+    "location",
+    "review_status",
+    "boundary_statement"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{3,80}$"
+    },
+    "record_status": {
+      "type": "string",
+      "enum": [
+        "`planned`",
+        "`scaffolded`",
+        "Synthetic",
+        "`released`",
+        "`paused`",
+        "`deprecated`",
+        "`private/not-public`"
+      ]
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "cleanup_observation",
+        "material_category_summary",
+        "public_report_companion",
+        "synthetic_example"
+      ]
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "public_area_label",
+        "location_precision",
+        "exact_location_excluded"
+      ],
+      "properties": {
+        "public_area_label": {
+          "type": "string"
+        },
+        "location_precision": {
+          "type": "string",
+          "enum": [
+            "coarse_public_area_only",
+            "synthetic_public_area_only"
+          ]
+        },
+        "exact_location_excluded": {
+          "type": "boolean",
+          "const": true
+        }
+      }
+    },
+    "observed_materials": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quantity_band": {
+      "type": "string",
+      "enum": [
+        "not_applicable",
+        "small",
+        "medium",
+        "large",
+        "unknown"
+      ]
+    },
+    "hazard_flags_public": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_note": {
+      "type": "string"
+    },
+    "review_status": {
+      "type": "string"
+    },
+    "boundary_statement": {
+      "type": "string"
+    }
+  }
+}
